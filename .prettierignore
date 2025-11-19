@@ -1,0 +1,13 @@
+# Ignore build outputs
+node_modules
+build
+dist
+coverage
+public
+# IDE/project files
+.idea
+.vscode
+.DS_Store
+
+# Misc
+*.log
