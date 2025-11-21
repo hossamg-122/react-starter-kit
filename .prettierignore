@@ -11,3 +11,5 @@ public
 
 # Misc
 *.log
+# Generated TanStack Router tree
+src/routeTree.gen.ts

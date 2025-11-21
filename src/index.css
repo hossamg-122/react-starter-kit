@@ -2,9 +2,12 @@
 
 @theme {
   /* Colors */
-  --color-primary: #3b82f6;
-  --color-secondary: #8b5cf6;
-  --color-accent: #06b6d4;
+  --color-primary: #635bfb;
+  --color-primary-100: #1a1438;
+  --color-primary-200: #7a1299;
+  --color-secondary: #14defe;
+  --color-secondary-100: #e0be32;
+  --color-secondary-200: #5bfbb3;
 
   /* Font families */
   --font-sans: 'Inter', system-ui, sans-serif;
