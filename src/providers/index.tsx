@@ -1,6 +1,10 @@
-import type { PropsWithChildren } from 'react';
 import { QueryProvider } from './QueryProvider';
+import { RouterProvider } from './RouterProvider';
 
-export const Providers = ({ children }: PropsWithChildren) => {
-  return <QueryProvider>{children}</QueryProvider>;
+export const Providers = () => {
+  return (
+    <QueryProvider>
+      <RouterProvider />
+    </QueryProvider>
+  );
 };
