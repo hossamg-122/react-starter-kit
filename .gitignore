@@ -13,7 +13,7 @@ dist-ssr
 *.local
 
 # Generated TanStack Router tree
-src/routeTree.gen
+src/routeTree.gen.ts
 
 # Editor directories and files
 .vscode/*
