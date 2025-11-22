@@ -1,4 +1,5 @@
 import { Heading } from '@/components';
+import { LoginForm } from '../components';
 
 export function LoginPage() {
   return (
@@ -11,6 +12,8 @@ export function LoginPage() {
       >
         Enter your email and password to sign in!
       </Heading>
+
+      <LoginForm />
     </div>
   );
 }
