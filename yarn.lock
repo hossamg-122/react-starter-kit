@@ -1313,12 +1313,12 @@
   dependencies:
     "@tanstack/query-core" "5.90.10"
 
-"@tanstack/react-router-devtools@1.139.0":
-  version "1.139.0"
-  resolved "https://registry.yarnpkg.com/@tanstack/react-router-devtools/-/react-router-devtools-1.139.0.tgz#64230b5ad0642928c538615a237ba43a1a83c673"
-  integrity sha512-uJWbORn7iWqObxAEE/E0GFeKLLeG8dqlN0J5Ct67HGdnlTDbQCnu7ECkjO7gouNx+0N3qYbbTj1mLJP1HRufpw==
+"@tanstack/react-router-devtools@^1.139.1":
+  version "1.139.1"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-router-devtools/-/react-router-devtools-1.139.1.tgz#5ceb3caba1f518f13d6f0638c23dc2e6cf64275f"
+  integrity sha512-4ypEaj1Jf+dO3Iq14TjEMvs5VmwilZFMR8K32xTqtHdsfhH2VdDL3dxUY8UloWE4cD06KnLb79sD4Sf0f9HFdQ==
   dependencies:
-    "@tanstack/router-devtools-core" "1.139.0"
+    "@tanstack/router-devtools-core" "1.139.1"
     vite "^7.1.7"
 
 "@tanstack/react-router@^1.139.0":
@@ -1354,24 +1354,14 @@
     tiny-invariant "^1.3.3"
     tiny-warning "^1.0.3"
 
-"@tanstack/router-devtools-core@1.139.0":
-  version "1.139.0"
-  resolved "https://registry.yarnpkg.com/@tanstack/router-devtools-core/-/router-devtools-core-1.139.0.tgz#315a530652b83c3e6ec83a92cbeb6f0f3a6c9a26"
-  integrity sha512-QEy12qdSfbFNsOuLx2XMiCvmMNdE0EJtiVhpBeK29C4lcb1oKd6BpcNFK65DX6i7al5Y7Y79XOFw7IyZl0xUag==
+"@tanstack/router-devtools-core@1.139.1":
+  version "1.139.1"
+  resolved "https://registry.yarnpkg.com/@tanstack/router-devtools-core/-/router-devtools-core-1.139.1.tgz#7311766713499d5b02a8696b53bd2acc662d9703"
+  integrity sha512-bnsws+otH0cCcDNv1wzZXgA+NhEo4WvmGJUoDFWK7Md+/PUi66KltX9aSkJv6ZpqTj1slV1IOKx8kqLgwLIYPA==
   dependencies:
     clsx "^2.1.1"
     goober "^2.1.16"
     tiny-invariant "^1.3.3"
-    vite "^7.1.7"
-
-"@tanstack/router-devtools@^1.139.0":
-  version "1.139.0"
-  resolved "https://registry.yarnpkg.com/@tanstack/router-devtools/-/router-devtools-1.139.0.tgz#91eac5c976c733af5a5d8809fe4b97f4889b1ef9"
-  integrity sha512-Q+KUA8GcgHE+1M70G/ocsCSJULEPKmBzYsS634g5oMJgKtzzu5gbMyzl/hsHRB5rT6NIoQApMw0xvdbIjsq+lw==
-  dependencies:
-    "@tanstack/react-router-devtools" "1.139.0"
-    clsx "^2.1.1"
-    goober "^2.1.16"
     vite "^7.1.7"
 
 "@tanstack/router-generator@1.139.0":
