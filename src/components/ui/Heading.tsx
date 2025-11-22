@@ -1,4 +1,4 @@
-import { HTMLProps } from 'react';
+import type { HTMLProps } from 'react';
 import { clsx } from 'clsx';
 
 export interface HeadingProps extends HTMLProps<HTMLHeadingElement> {
@@ -8,7 +8,7 @@ export interface HeadingProps extends HTMLProps<HTMLHeadingElement> {
    *
    * @type {('h1' | 'h2' | 'h3' | 'h5' | 'h6')}
    */
-  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p';
 
   /**
    * The document heading level at which this heading will be visually
