@@ -84,8 +84,8 @@ apiClient.interceptors.response.use(
 
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
-      const refreshToken = getRefreshToken();
-      if (!refreshToken) {
+      const storedRefreshToken = getRefreshToken();
+      if (!storedRefreshToken) {
         Logger.info('[AuthEvents] No refresh token found, logging out');
         clearAuthTokens();
         localStorage.removeItem(USER_STORAGE_KEY);
@@ -95,14 +95,14 @@ apiClient.interceptors.response.use(
       Logger.info('[AuthEvents] Token refresh started');
       try {
         const response = await axios.post(`${BASE_URL}/auth/refresh-token`, {
-          refresh_token: refreshToken,
+          refreshToken: storedRefreshToken,
         });
 
-        const { access_token, refresh_token } = response.data.data;
-        setAccessToken(access_token);
-        setRefreshToken(refresh_token);
+        const { accessToken, refreshToken } = response.data.data;
+        setAccessToken(accessToken);
+        setRefreshToken(refreshToken);
         Logger.info('[AuthEvents] Token refresh completed');
-        originalRequest.headers.Authorization = `Bearer ${access_token}`;
+        originalRequest.headers.Authorization = `Bearer ${accessToken}`;
         return apiClient(originalRequest);
       } catch (refreshError) {
         Logger.error('[AuthEvents] Token refresh failed', refreshError);
