@@ -6,7 +6,6 @@ import axios, {
 } from 'axios';
 
 import { USER_STORAGE_KEY } from '@/constants';
-import type { ApiError, ApiErrorResponse } from '@/types';
 
 import {
   clearAuthTokens,
@@ -16,6 +15,7 @@ import {
   setRefreshToken,
 } from '../cookies';
 import { Logger } from '../logger';
+import type { ApiError, ApiErrorResponse } from './types';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -95,7 +95,7 @@ apiClient.interceptors.response.use(
       }
       Logger.info('[AuthEvents] Token refresh started');
       try {
-        const response = await axios.post(`${BASE_URL}/auth/refresh-token`, {
+        const response = await axios.post(`${BASE_URL}auth/refresh-token`, {
           refreshToken: storedRefreshToken,
         });
 
