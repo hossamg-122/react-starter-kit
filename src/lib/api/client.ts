@@ -121,7 +121,7 @@ apiClient.interceptors.response.use(
 export { apiClient };
 
 // Helper function to extract error message
-export const getErrorMessage = (error: unknown): string => {
+export const getApiErrorMessage = (error: unknown): string => {
   if (axios.isAxiosError(error)) {
     const apiError = error.response?.data as ApiError;
     return apiError?.message || error.message || 'An unexpected error occurred';
