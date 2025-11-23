@@ -30,7 +30,7 @@ const PUBLIC_END_POINTS = [
 
 const isPublicEndpoint = (url: string): boolean => {
   if (!url) return false;
-  const endpoint = url.replace(BASE_URL, '').replace(/^\//, '');
+  const endpoint = (BASE_URL ? url.replace(BASE_URL, '') : url).replace(/^\//, '');
 
   return PUBLIC_END_POINTS.some((pattern) => {
     if (typeof pattern === 'string') {
