@@ -1,18 +1,26 @@
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { type FieldConfig, FormEngine } from '@/components';
-import { getApiErrorCode, getErrorMessage } from '@/lib/api';
-import { Logger } from '@/lib/logger';
+import {
+  Alert,
+  AlertDescription,
+  type FieldConfig,
+  FormEngine,
+} from '@/components';
+import { getApiErrorCode } from '@/lib/api';
+import { useErrorMessages } from '@/lib/errorMessages';
 import { useAuth } from '@/providers/AuthProvider';
 
 import { createLoginSchema, type LoginFormData } from './schema';
 
 export const LoginForm = () => {
+  const [apiError, setApiError] = useState<string | null>(null);
   const { login } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { getErrorMessage } = useErrorMessages();
 
   const loginFields: FieldConfig<LoginFormData>[] = [
     {
@@ -43,14 +51,20 @@ export const LoginForm = () => {
       await login(data.email, data.password);
     },
     onError: (error) => {
-      const message = getErrorMessage(error);
       const errorCode = getApiErrorCode(error);
-      Logger.error('Login failed:', message);
-      Logger.error('Login errorCode:', errorCode);
+      let message;
+      if (!errorCode) return;
+      if (errorCode === 'AUTH_001') {
+        message = 'auth.login.invalidCredentials';
+      } else {
+        message = getErrorMessage(errorCode);
+      }
+      setApiError(message);
     },
   });
 
   const handleLogin = async (data: LoginFormData) => {
+    setApiError(null);
     await mutateAsync(data);
 
     setTimeout(() => {
@@ -60,6 +74,14 @@ export const LoginForm = () => {
 
   return (
     <div className="mt-8">
+      {apiError && (
+        <Alert variant="destructive" className="mb-2">
+          <AlertDescription>
+            <div className="mb-1 font-medium">{t('auth.login.errorTitle')}</div>
+            <div>{t(apiError)}</div>
+          </AlertDescription>
+        </Alert>
+      )}
       <FormEngine
         fields={loginFields}
         schema={createLoginSchema(t)}
