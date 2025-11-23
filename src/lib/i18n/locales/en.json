@@ -1,0 +1,23 @@
+{
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "subtitle": "Enter your email and password to sign in!",
+      "emailLabel": "Email",
+      "emailPlaceholder": "admin@saylogix.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "rememberMe": "Keep me logged in",
+      "submitButton": "Sign In"
+    }
+  },
+  "validation": {
+    "email": {
+      "invalid": "Please enter a valid email address"
+    },
+    "password": {
+      "required": "Password is required",
+      "minLength": "Password must be at least {{min}} characters"
+    }
+  }
+}

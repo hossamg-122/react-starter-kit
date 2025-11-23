@@ -1,0 +1,23 @@
+{
+  "auth": {
+    "login": {
+      "title": "تسجيل الدخول",
+      "subtitle": "أدخل بريدك الإلكتروني وكلمة المرور لتسجيل الدخول!",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "admin@saylogix.com",
+      "passwordLabel": "كلمة المرور",
+      "passwordPlaceholder": "••••••••",
+      "rememberMe": "ابقني مسجلاً للدخول",
+      "submitButton": "تسجيل الدخول"
+    }
+  },
+  "validation": {
+    "email": {
+      "invalid": "الرجاء إدخال عنوان بريد إلكتروني صالح"
+    },
+    "password": {
+      "required": "كلمة المرور مطلوبة",
+      "minLength": "يجب أن تكون كلمة المرور {{min}} أحرف على الأقل"
+    }
+  }
+}
