@@ -13,7 +13,6 @@
   --color-secondary-200: #5bfbb3; */
 
   /* Font families */
-  --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'Fira Code', monospace;
 }
 
@@ -130,5 +129,15 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* English font */
+  html[lang='en'] {
+    font-family: 'Alan Sans', system-ui, sans-serif;
+  }
+
+  /* Arabic font */
+  html[lang='ar'] {
+    font-family: 'Baloo Bhaijaan 2', system-ui, sans-serif;
   }
 }
