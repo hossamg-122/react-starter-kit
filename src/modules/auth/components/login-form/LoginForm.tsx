@@ -1,9 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
 import { FormEngine, type FieldConfig } from '@/components';
-import { getErrorMessage } from '@/lib/api';
+import { getApiErrorCode, getErrorMessage } from '@/lib/api';
 import { loginSchema, type LoginFormData } from './schema';
 import { useAuth } from '@/providers/AuthProvider';
 import { useNavigate } from '@tanstack/react-router';
+import { Logger } from '@/lib/logger';
 
 const loginFields: FieldConfig<LoginFormData>[] = [
   {
@@ -40,7 +41,9 @@ export const LoginForm = () => {
     },
     onError: (error) => {
       const message = getErrorMessage(error);
-      console.error('Login failed:', message);
+      const errorCode = getApiErrorCode(error);
+      Logger.error('Login failed:', message);
+      Logger.error('Login errorCode:', errorCode);
     },
   });
 
