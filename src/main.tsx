@@ -1,12 +1,13 @@
 import './index.css';
+import './lib/i18n/config';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import { Providers } from '@/providers';
+import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Providers />
+    <App />
   </StrictMode>
 );
