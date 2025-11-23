@@ -13,8 +13,9 @@ import {
 } from '../cookies';
 import type { ApiError } from './types';
 import { Logger } from '../logger';
+import { USER_STORAGE_KEY } from '@/constants';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const PUBLIC_END_POINTS = [
   'auth/login',
@@ -83,6 +84,7 @@ apiClient.interceptors.response.use(
       if (!refreshToken) {
         Logger.info('[AuthEvents] No refresh token found, logging out');
         clearAuthTokens();
+        localStorage.removeItem(USER_STORAGE_KEY);
         window.location.href = '/login';
         return Promise.reject(new Error('No refresh token available'));
       }
@@ -101,6 +103,7 @@ apiClient.interceptors.response.use(
       } catch (refreshError) {
         Logger.error('[AuthEvents] Token refresh failed', refreshError);
         clearAuthTokens();
+        localStorage.removeItem(USER_STORAGE_KEY);
         window.location.href = '/login';
         return Promise.reject(refreshError);
       }
