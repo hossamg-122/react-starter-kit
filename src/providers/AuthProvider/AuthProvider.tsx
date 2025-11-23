@@ -64,6 +64,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       queryClient.setQueryData([USER_STORAGE_KEY], null);
       throw error;
     }
+  };
 
   const logout = () => {
     clearAuthTokens();
