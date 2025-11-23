@@ -61,7 +61,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     clearAuthTokens();
     setStoredUser(null);
     queryClient.clear();
-    queryClient.removeQueries();
   };
 
   const refetch = async () => {
