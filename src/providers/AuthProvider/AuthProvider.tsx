@@ -1,0 +1,81 @@
+import { type ReactNode } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { apiClient } from '@/lib/api';
+import {
+  setAccessToken,
+  setRefreshToken,
+  clearAuthTokens,
+} from '@/lib/cookies';
+import type { ApiResponse, IUser } from '@/types';
+import { USER_STORAGE_KEY } from '@/constants';
+import type { AuthContextType, LoginResponse } from './types';
+import { AuthContext } from './hooks';
+
+const getStoredUser = (): IUser | null => {
+  const stored = localStorage.getItem(USER_STORAGE_KEY);
+  return stored ? JSON.parse(stored) : null;
+};
+
+const setStoredUser = (user: IUser | null) => {
+  if (user) {
+    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+  } else {
+    localStorage.removeItem(USER_STORAGE_KEY);
+  }
+};
+
+const fetchUser = async (): Promise<IUser> => {
+  const response = await apiClient.get<{ data: IUser }>('/me');
+  const userData = response.data.data;
+  setStoredUser(userData);
+  return userData;
+};
+
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const queryClient = useQueryClient();
+
+  const { data: user, isLoading } = useQuery({
+    queryKey: [USER_STORAGE_KEY],
+    queryFn: fetchUser,
+    initialData: getStoredUser,
+    enabled: !!getStoredUser(),
+    retry: false,
+    refetchOnReconnect: false,
+  });
+
+  const login = async (email: string, password: string) => {
+    const response = await apiClient.post<ApiResponse<LoginResponse>>(
+      '/auth/login',
+      { email, password }
+    );
+
+    const { accessToken, refreshToken } = response.data.data;
+
+    setAccessToken(accessToken);
+    setRefreshToken(refreshToken);
+
+    queryClient.setQueryData([USER_STORAGE_KEY], await fetchUser());
+  };
+
+  const logout = () => {
+    clearAuthTokens();
+    setStoredUser(null);
+    queryClient.clear();
+    queryClient.removeQueries();
+  };
+
+  const refetch = async () => {
+    await queryClient.invalidateQueries({ queryKey: [USER_STORAGE_KEY] });
+  };
+
+  const value: AuthContextType = {
+    user: user ?? null,
+    isLoading,
+    isAuthenticated: !!user,
+    login,
+    logout,
+    refetch,
+  };
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+};
