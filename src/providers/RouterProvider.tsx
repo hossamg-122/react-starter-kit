@@ -1,6 +1,14 @@
 import { RouterProvider as TanStackRouterProvider } from '@tanstack/react-router';
 import { router } from '@/router';
+import { useAuth } from './AuthProvider';
 
 export const RouterProvider = () => {
-  return <TanStackRouterProvider router={router} />;
+  const { user, isAuthenticated, isLoading } = useAuth();
+
+  return (
+    <TanStackRouterProvider
+      router={router}
+      context={{ auth: { user, isAuthenticated, isLoading } }}
+    />
+  );
 };
