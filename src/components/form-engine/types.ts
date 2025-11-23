@@ -1,5 +1,5 @@
+import type { FieldValues, Path, UseFormReturn } from 'react-hook-form';
 import { z } from 'zod';
-import type { UseFormReturn, FieldValues, Path } from 'react-hook-form';
 
 export type FieldType =
   | 'text'

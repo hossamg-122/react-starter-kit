@@ -1,14 +1,16 @@
 import type { FieldValues } from 'react-hook-form';
 import { Controller } from 'react-hook-form';
+
+import { Checkbox } from '@/components/ui/form/checkbox';
 import {
   Field,
-  FieldLabel,
   FieldDescription,
   FieldError,
+  FieldLabel,
 } from '@/components/ui/form/field';
-import { Checkbox } from '@/components/ui/form/checkbox';
 import { cn } from '@/lib/utils';
-import type { FormFieldProps, CheckboxFieldConfig } from '../types';
+
+import type { CheckboxFieldConfig, FormFieldProps } from '../types';
 
 export function CheckboxField<TFieldValues extends FieldValues = FieldValues>({
   field,

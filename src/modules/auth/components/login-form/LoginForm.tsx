@@ -1,5 +1,12 @@
-import { FormEngine, type FieldConfig } from '@/components';
-import { loginSchema, type LoginFormData } from './schema';
+import { useMutation } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+
+import { type FieldConfig, FormEngine } from '@/components';
+import { getApiErrorCode, getErrorMessage } from '@/lib/api';
+import { Logger } from '@/lib/logger';
+import { useAuth } from '@/providers/AuthProvider';
+
+import { type LoginFormData, loginSchema } from './schema';
 
 const loginFields: FieldConfig<LoginFormData>[] = [
   {
@@ -26,10 +33,28 @@ const loginFields: FieldConfig<LoginFormData>[] = [
 ];
 
 export const LoginForm = () => {
+  const { login } = useAuth();
+
+  const navigate = useNavigate();
+
+  const { isPending, mutateAsync } = useMutation({
+    mutationFn: async (data: LoginFormData) => {
+      await login(data.email, data.password);
+    },
+    onError: (error) => {
+      const message = getErrorMessage(error);
+      const errorCode = getApiErrorCode(error);
+      Logger.error('Login failed:', message);
+      Logger.error('Login errorCode:', errorCode);
+    },
+  });
+
   const handleLogin = async (data: LoginFormData) => {
-    console.log('Login data:', data);
-    // TODO: Implement login logic with API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await mutateAsync(data);
+
+    setTimeout(() => {
+      navigate({ to: '/' });
+    }, 100);
   };
 
   return (
@@ -40,6 +65,7 @@ export const LoginForm = () => {
         onSubmit={handleLogin}
         mode="create"
         submitButtonText="Sign In"
+        isSubmitting={isPending}
         defaultValues={{
           email: '',
           password: '',
