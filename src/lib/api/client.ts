@@ -4,17 +4,18 @@ import axios, {
   type AxiosResponse,
   type InternalAxiosRequestConfig,
 } from 'axios';
-import {
-  getAccessToken,
-  setAccessToken,
-  getRefreshToken,
-  setRefreshToken,
-  clearAuthTokens,
-} from '../cookies';
 
-import { Logger } from '../logger';
 import { USER_STORAGE_KEY } from '@/constants';
 import type { ApiError, ApiErrorResponse } from '@/types';
+
+import {
+  clearAuthTokens,
+  getAccessToken,
+  getRefreshToken,
+  setAccessToken,
+  setRefreshToken,
+} from '../cookies';
+import { Logger } from '../logger';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 

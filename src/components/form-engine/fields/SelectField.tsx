@@ -1,10 +1,11 @@
 import type { FieldValues } from 'react-hook-form';
 import { Controller } from 'react-hook-form';
+
 import {
   Field,
-  FieldLabel,
   FieldDescription,
   FieldError,
+  FieldLabel,
 } from '@/components/ui/form/field';
 import {
   Select,
@@ -13,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/form/select';
+
 import type { FormFieldProps, SelectFieldConfig } from '../types';
 
 export function SelectField<TFieldValues extends FieldValues = FieldValues>({

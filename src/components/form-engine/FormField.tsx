@@ -1,13 +1,14 @@
 import type { FieldValues } from 'react-hook-form';
-import type { FormFieldProps } from './types';
+
 import {
-  TextField,
-  DateTimeField,
-  TextareaField,
   CheckboxField,
-  SelectField,
   DatePickerField,
+  DateTimeField,
+  SelectField,
+  TextareaField,
+  TextField,
 } from './fields';
+import type { FormFieldProps } from './types';
 
 export function FormField<TFieldValues extends FieldValues = FieldValues>({
   field,

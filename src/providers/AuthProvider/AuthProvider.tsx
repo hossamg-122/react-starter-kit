@@ -1,15 +1,17 @@
-import { type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { type ReactNode } from 'react';
+
+import { USER_STORAGE_KEY } from '@/constants';
 import { apiClient } from '@/lib/api';
 import {
+  clearAuthTokens,
   setAccessToken,
   setRefreshToken,
-  clearAuthTokens,
 } from '@/lib/cookies';
 import type { ApiResponse, IUser } from '@/types';
-import { USER_STORAGE_KEY } from '@/constants';
-import type { AuthContextType, LoginResponse } from './types';
+
 import { AuthContext } from './hooks';
+import type { AuthContextType, LoginResponse } from './types';
 
 const getStoredUser = (): IUser | null => {
   const stored = localStorage.getItem(USER_STORAGE_KEY);
