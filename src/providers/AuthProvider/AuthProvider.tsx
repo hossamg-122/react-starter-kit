@@ -38,7 +38,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     queryKey: [USER_STORAGE_KEY],
     queryFn: fetchUser,
     initialData: getStoredUser,
-    enabled: !!getStoredUser(),
     retry: false,
     refetchOnReconnect: false,
   });
