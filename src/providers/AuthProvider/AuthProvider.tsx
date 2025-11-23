@@ -40,7 +40,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     queryKey: [USER_STORAGE_KEY],
     queryFn: fetchUser,
     initialData: getStoredUser,
-    enabled: !!getStoredUser(),
     retry: false,
     refetchOnReconnect: false,
   });
@@ -56,8 +55,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setAccessToken(accessToken);
     setRefreshToken(refreshToken);
 
-    queryClient.setQueryData([USER_STORAGE_KEY], await fetchUser());
-  };
+    try {
+      const user = await fetchUser();
+      queryClient.setQueryData([USER_STORAGE_KEY], user);
+    } catch (error) {
+      clearAuthTokens();
+      setStoredUser(null);
+      queryClient.setQueryData([USER_STORAGE_KEY], null);
+      throw error;
+    }
 
   const logout = () => {
     clearAuthTokens();
