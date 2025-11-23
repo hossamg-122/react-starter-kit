@@ -14,6 +14,7 @@ import {
 import type { ApiError } from './types';
 import { Logger } from '../logger';
 import { USER_STORAGE_KEY } from '@/constants';
+import type { ApiErrorResponse } from '@/types';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -125,4 +126,22 @@ export const getErrorMessage = (error: unknown): string => {
     return error.message;
   }
   return 'An unexpected error occurred';
+};
+
+export const getApiErrorCode = (error: unknown): string | null => {
+  const apiError = error as ApiErrorResponse;
+  if (apiError?.error?.code) {
+    return apiError.error.code;
+  }
+
+  // Handle axios error response format
+  const axiosError = error as {
+    response?: { data?: ApiErrorResponse };
+  };
+
+  if (axiosError?.response?.data?.error?.code) {
+    return axiosError.response.data.error.code;
+  }
+
+  return null;
 };

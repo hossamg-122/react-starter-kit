@@ -15,6 +15,11 @@ export interface ApiResponse<T = unknown> {
   data: T;
 }
 
+export interface ApiErrorResponse {
+  error: ApiError;
+  data: null;
+}
+
 export interface IOrganization {
   id: string;
   name: string;
