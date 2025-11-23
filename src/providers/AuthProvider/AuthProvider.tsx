@@ -1,14 +1,16 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { type ReactNode } from 'react';
+import i18n from 'i18next';
+import { type ReactNode, useEffect } from 'react';
 
 import { USER_STORAGE_KEY } from '@/constants';
+import type { ApiResponse } from '@/lib/api';
 import { apiClient } from '@/lib/api';
 import {
   clearAuthTokens,
   setAccessToken,
   setRefreshToken,
 } from '@/lib/cookies';
-import type { ApiResponse, IUser } from '@/types';
+import type { IUser } from '@/types';
 
 import { AuthContext } from './hooks';
 import type { AuthContextType, LoginResponse } from './types';
@@ -43,6 +45,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     retry: false,
     refetchOnReconnect: false,
   });
+
+  useEffect(() => {
+    if (user?.language) {
+      const userLang = user.language.toLowerCase();
+      if (i18n.language !== userLang) {
+        i18n.changeLanguage(userLang);
+      }
+    }
+  }, [user?.language]);
 
   const login = async (email: string, password: string) => {
     const response = await apiClient.post<ApiResponse<LoginResponse>>(
