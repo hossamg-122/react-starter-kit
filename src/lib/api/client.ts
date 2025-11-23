@@ -11,10 +11,10 @@ import {
   setRefreshToken,
   clearAuthTokens,
 } from '../cookies';
-import type { ApiError } from './types';
+
 import { Logger } from '../logger';
 import { USER_STORAGE_KEY } from '@/constants';
-import type { ApiErrorResponse } from '@/types';
+import type { ApiError, ApiErrorResponse } from '@/types';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -30,7 +30,10 @@ const PUBLIC_END_POINTS = [
 
 const isPublicEndpoint = (url: string): boolean => {
   if (!url) return false;
-  const endpoint = (BASE_URL ? url.replace(BASE_URL, '') : url).replace(/^\//, '');
+  const endpoint = (BASE_URL ? url.replace(BASE_URL, '') : url).replace(
+    /^\//,
+    ''
+  );
 
   return PUBLIC_END_POINTS.some((pattern) => {
     if (typeof pattern === 'string') {
