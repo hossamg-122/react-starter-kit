@@ -25,6 +25,17 @@ const data = {
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const direction = React.useMemo(() => getDirection(), []);
   const { state, isMobile } = useSidebar();
+  const [showIcon, setShowIcon] = React.useState(state === 'collapsed');
+
+  React.useEffect(() => {
+    if (state === 'collapsed') {
+      const timer = setTimeout(() => setShowIcon(true), 200);
+      return () => clearTimeout(timer);
+    } else {
+      setShowIcon(false);
+    }
+  }, [state]);
+
   return (
     <Sidebar
       collapsible="icon"
@@ -33,10 +44,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     >
       <SidebarHeader className="px-0">
         <div className="border-sidebar-border flex h-16 items-center justify-center border-b">
-          {state === 'collapsed' && !isMobile ? (
-            <img src={logoIcon} alt="Saylogix Logo" className="h-full w-full" />
+          {showIcon && !isMobile ? (
+            <img src={logoIcon} alt="Saylogix Logo" className="h-full w-auto" />
           ) : (
-            <img src={coloredLogo} alt="Saylogix Logo" className="h-8 w-auto" />
+            <img src={coloredLogo} alt="Saylogix Logo" className="h-8 w-36" />
           )}
         </div>
       </SidebarHeader>
