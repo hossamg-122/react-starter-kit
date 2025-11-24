@@ -13,6 +13,31 @@
       "submitButton": "تسجيل الدخول"
     }
   },
+  "navMenu": {
+    "dashboard": "لوحة التحكم",
+    "fulfillment": "التنفيذ",
+    "sayLocate": "حدد الموقع",
+    "onlineOrders": "الطلبات الإلكترونية",
+    "b2BOrders": "طلبات الشركات",
+    "warehouse": "المستودع",
+    "inbound": "الوارد",
+    "inventory": "المخزون",
+    "picking": "الانتقاء",
+    "packing": "التعبئة",
+    "dispatch": "الإرسال",
+    "delivery": "التوصيل",
+    "firstMile": "الميل الأول",
+    "midMile": "الميل الأوسط",
+    "lastMile": "الميل الأخير",
+    "analytics": "التحليلات",
+    "reports": "التقارير",
+    "settings": "الإعدادات",
+    "integrations": "التكاملات",
+    "network": "الشبكة",
+    "businessRelationships": "العلاقات التجارية",
+    "templates": "القوالب",
+    "myOrganization": "منظمتي"
+  },
   "validation": {
     "email": {
       "invalid": "الرجاء إدخال عنوان بريد إلكتروني صالح"

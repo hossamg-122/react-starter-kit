@@ -13,6 +13,31 @@
       "submitButton": "Sign In"
     }
   },
+  "navMenu": {
+    "dashboard": "Dashboard",
+    "fulfillment": "FULFILLMENT",
+    "sayLocate": "SayLocate",
+    "onlineOrders": "Online Orders",
+    "b2BOrders": "B2B Orders",
+    "warehouse": "WAREHOUSE",
+    "inbound": "Inbound",
+    "inventory": "Inventory",
+    "picking": "Picking",
+    "packing": "Packing",
+    "dispatch": "Dispatch",
+    "delivery": "DELIVERY",
+    "firstMile": "First Mile",
+    "midMile": "Mid Mile",
+    "lastMile": "Last Mile",
+    "analytics": "ANALYTICS",
+    "reports": "Reports",
+    "settings": "SETTINGS",
+    "integrations": "Integrations",
+    "network": "Network",
+    "businessRelationships": "Business Relationships",
+    "templates": "Templates",
+    "myOrganization": "My Organization"
+  },
   "validation": {
     "email": {
       "invalid": "Please enter a valid email address"
