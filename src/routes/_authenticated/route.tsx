@@ -23,7 +23,9 @@ function MainLayout() {
       <AppSidebar />
       <SidebarInset>
         <Header />
-        <Outlet />
+        <main className="p-4">
+          <Outlet />
+        </main>
       </SidebarInset>
     </SidebarProvider>
   );

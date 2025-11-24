@@ -46,17 +46,17 @@ export function NavMenu() {
       items: [
         {
           name: t('navMenu.sayLocate'),
-          to: '/',
+          to: '/fulfillment/say-locate',
           icon: MapPin,
         },
         {
           name: t('navMenu.onlineOrders'),
-          to: '/',
+          to: '/fulfillment/online-orders',
           icon: ShoppingCart,
         },
         {
           name: t('navMenu.b2BOrders'),
-          to: '/',
+          to: '/fulfillment/b2b-orders',
           icon: Box,
         },
       ],
@@ -66,27 +66,27 @@ export function NavMenu() {
       items: [
         {
           name: t('navMenu.inbound'),
-          to: '/',
+          to: '/warehouse/inbound',
           icon: ArrowDown,
         },
         {
           name: t('navMenu.inventory'),
-          to: '/',
+          to: '/warehouse/inventory',
           icon: Package,
         },
         {
           name: t('navMenu.picking'),
-          to: '/',
+          to: '/warehouse/picking',
           icon: Hand,
         },
         {
           name: t('navMenu.packing'),
-          to: '/',
+          to: '/warehouse/packing',
           icon: PackageCheck,
         },
         {
           name: t('navMenu.dispatch'),
-          to: '/',
+          to: '/warehouse/dispatch',
           icon: Truck,
         },
       ],
@@ -96,17 +96,17 @@ export function NavMenu() {
       items: [
         {
           name: t('navMenu.firstMile'),
-          to: '/',
+          to: '/delivery/first-mile',
           icon: Truck,
         },
         {
           name: t('navMenu.midMile'),
-          to: '/',
+          to: '/delivery/mid-mile',
           icon: Route,
         },
         {
           name: t('navMenu.lastMile'),
-          to: '/',
+          to: '/delivery/last-mile',
           icon: Navigation,
         },
       ],
@@ -116,7 +116,7 @@ export function NavMenu() {
       items: [
         {
           name: t('navMenu.reports'),
-          to: '/',
+          to: '/analytics/reports',
           icon: ChartColumn,
         },
       ],
@@ -126,27 +126,27 @@ export function NavMenu() {
       items: [
         {
           name: t('navMenu.integrations'),
-          to: '/',
+          to: '/settings/integrations',
           icon: Plug,
         },
         {
           name: t('navMenu.network'),
-          to: '/',
+          to: '/settings/network',
           icon: Network,
         },
         {
           name: t('navMenu.businessRelationships'),
-          to: '/',
+          to: '/settings/business-relationships',
           icon: Users,
         },
         {
           name: t('navMenu.templates'),
-          to: '/',
+          to: '/settings/templates',
           icon: FileText,
         },
         {
           name: t('navMenu.myOrganization'),
-          to: '/',
+          to: '/settings/my-organization',
           icon: Building2,
         },
       ],
