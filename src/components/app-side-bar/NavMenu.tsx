@@ -156,7 +156,9 @@ export function NavMenu() {
     <>
       {navMenu.map(({ title, items }, i) => (
         <SidebarGroup key={title ?? i}>
-          {title && <SidebarGroupLabel>{title}</SidebarGroupLabel>}
+          {title && (
+            <SidebarGroupLabel className="font-bold">{title}</SidebarGroupLabel>
+          )}
           <SidebarMenu>
             {items.map(({ name, to, icon: Icon }) => (
               <SidebarMenuItem key={name}>
