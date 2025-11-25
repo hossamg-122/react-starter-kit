@@ -1,5 +1,4 @@
 import { Link } from '@tanstack/react-router';
-import { t } from 'i18next';
 import {
   ArrowDown,
   Box,
@@ -19,6 +18,7 @@ import {
   Truck,
   Users,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import {
   SidebarGroup,
@@ -31,6 +31,8 @@ import {
 import type { NavMenu } from './types';
 
 export function NavMenu() {
+  const { t } = useTranslation();
+
   const navMenu: NavMenu[] = [
     {
       items: [

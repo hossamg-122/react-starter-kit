@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import coloredLogo from '@/assets/images/colored-logo.png';
 import logoIcon from '@/assets/images/logo-icon.png';
@@ -11,19 +12,14 @@ import {
 } from '@/components/ui/sidebar';
 import { useSidebar } from '@/components/ui/sidebar';
 import { getDirection } from '@/lib/i18n';
+import type { AppLocale } from '@/lib/i18n/types';
 
 import { NavMenu } from './NavMenu';
 import { NavUser } from './NavUser';
-const data = {
-  user: {
-    name: 'shadcn',
-    email: 'm@example.com',
-    avatar: '/avatars/shadcn.jpg',
-  },
-};
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const direction = React.useMemo(() => getDirection(), []);
+  const { i18n } = useTranslation();
+  const direction = getDirection(i18n.language as AppLocale);
   const { state, isMobile } = useSidebar();
   const [showIcon, setShowIcon] = React.useState(state === 'collapsed');
 
@@ -55,7 +51,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMenu />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <NavUser />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
