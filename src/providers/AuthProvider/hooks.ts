@@ -9,6 +9,7 @@ export const AuthContext = createContext<AuthContextType>({
   login: async () => {},
   logout: () => {},
   refetch: async () => {},
+  updateUser: async () => {},
 });
 
 export const useAuth = (): AuthContextType => useContext(AuthContext);

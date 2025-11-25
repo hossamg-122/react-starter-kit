@@ -38,6 +38,10 @@
     "templates": "القوالب",
     "myOrganization": "منظمتي"
   },
+  "language": {
+    "updateSuccess": "تم تحديث تفضيلات اللغة",
+    "updateError": "فشل تحديث تفضيلات اللغة"
+  },
   "validation": {
     "email": {
       "invalid": "الرجاء إدخال عنوان بريد إلكتروني صالح"

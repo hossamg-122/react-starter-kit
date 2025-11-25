@@ -38,6 +38,10 @@
     "templates": "Templates",
     "myOrganization": "My Organization"
   },
+  "language": {
+    "updateSuccess": "Language preference updated",
+    "updateError": "Failed to update language preference"
+  },
   "validation": {
     "email": {
       "invalid": "Please enter a valid email address"

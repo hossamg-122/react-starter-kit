@@ -7,6 +7,7 @@ export interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
   refetch: () => Promise<void>;
+  updateUser: (payload: Partial<IUser>) => Promise<void>;
 }
 export interface LoginRequest {
   email: string;
