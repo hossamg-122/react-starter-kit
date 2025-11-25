@@ -34,7 +34,6 @@ const fetchUser = async (): Promise<IUser> => {
   setStoredUser(userData);
   return userData;
 };
-
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const queryClient = useQueryClient();
 
@@ -81,10 +80,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     clearAuthTokens();
     setStoredUser(null);
     queryClient.clear();
+    window.location.href = '/login';
   };
 
   const refetch = async () => {
     await queryClient.invalidateQueries({ queryKey: [USER_STORAGE_KEY] });
+  };
+
+  const updateUser = async (payload: Partial<IUser>): Promise<void> => {
+    const response = await apiClient.put<{ data: IUser }>('/me', payload);
+    const userData = response.data.data;
+    setStoredUser(userData);
+    await refetch();
   };
 
   const value: AuthContextType = {
@@ -94,6 +101,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     login,
     logout,
     refetch,
+    updateUser,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
