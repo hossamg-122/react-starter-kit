@@ -21,6 +21,7 @@ export const Columns: ColumnDef<IOrganization>[] = [
     cell: ({ getValue }) => (
       <div className="max-w-32 truncate text-left">{getValue<string>()}</div>
     ),
+    enableHiding: false,
   },
   {
     accessorKey: 'slug',
@@ -51,6 +52,7 @@ export const Columns: ColumnDef<IOrganization>[] = [
   },
   {
     id: 'actions',
+    enableHiding: false,
     cell: ({ row }) => (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

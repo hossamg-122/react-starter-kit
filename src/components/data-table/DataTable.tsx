@@ -4,17 +4,25 @@ import {
   flexRender,
   getCoreRowModel,
   useReactTable,
+  type VisibilityState,
 } from '@tanstack/react-table';
+import { ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 
 import { TablePagination } from '@/components';
 import {
+  Button,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
+} from '@/components/ui';
 import { PAGE_SIZE_OPTIONS } from '@/constants';
 import { useFilters } from '@/hooks/use-filters';
 interface DataTableProps<TData, TValue> {
@@ -30,6 +38,8 @@ export function DataTable<TData, TValue>({
   pageCount,
   pagination = { pageIndex: 0, pageSize: PAGE_SIZE_OPTIONS[0] },
 }: DataTableProps<TData, TValue>) {
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+
   const { setFilters } = useFilters();
   const table = useReactTable({
     data,
@@ -37,6 +47,7 @@ export function DataTable<TData, TValue>({
     pageCount: pageCount ?? -1,
     state: {
       pagination,
+      columnVisibility,
     },
     onPaginationChange: (updater) => {
       const newState =
@@ -46,12 +57,43 @@ export function DataTable<TData, TValue>({
         limit: newState.pageSize,
       });
     },
+    onColumnVisibilityChange: setColumnVisibility,
+
     manualPagination: true,
     getCoreRowModel: getCoreRowModel(),
   });
 
   return (
     <div>
+      <div className="mb-4 flex items-center">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" className="ml-auto">
+              Columns
+              <ChevronDown />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {table
+              .getAllColumns()
+              .filter((column) => column.getCanHide())
+              .map((column) => {
+                return (
+                  <DropdownMenuCheckboxItem
+                    key={column.id}
+                    className="capitalize"
+                    checked={column.getIsVisible()}
+                    onCheckedChange={(value) =>
+                      column.toggleVisibility(!!value)
+                    }
+                  >
+                    {column.columnDef.header as string}
+                  </DropdownMenuCheckboxItem>
+                );
+              })}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
       <div className="overflow-hidden rounded-md border">
         <Table>
           <TableHeader>
