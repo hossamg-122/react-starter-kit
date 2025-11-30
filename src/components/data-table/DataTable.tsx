@@ -39,6 +39,7 @@ export function DataTable<TData, TValue>({
   pagination = { pageIndex: 0, pageSize: PAGE_SIZE_OPTIONS[0] },
 }: DataTableProps<TData, TValue>) {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+  const [rowSelection, setRowSelection] = useState({});
 
   const { setFilters } = useFilters();
   const table = useReactTable({
@@ -48,6 +49,7 @@ export function DataTable<TData, TValue>({
     state: {
       pagination,
       columnVisibility,
+      rowSelection,
     },
     onPaginationChange: (updater) => {
       const newState =
@@ -58,7 +60,7 @@ export function DataTable<TData, TValue>({
       });
     },
     onColumnVisibilityChange: setColumnVisibility,
-
+    onRowSelectionChange: setRowSelection,
     manualPagination: true,
     getCoreRowModel: getCoreRowModel(),
   });
