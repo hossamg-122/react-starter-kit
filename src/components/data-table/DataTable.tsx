@@ -1,5 +1,4 @@
 'use no memo';
-import { useNavigate } from '@tanstack/react-router';
 import {
   type ColumnDef,
   flexRender,
@@ -17,6 +16,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { PAGE_SIZE_OPTIONS } from '@/constants';
+import { useFilters } from '@/hooks/use-filters';
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
@@ -30,8 +30,7 @@ export function DataTable<TData, TValue>({
   pageCount,
   pagination = { pageIndex: 0, pageSize: PAGE_SIZE_OPTIONS[0] },
 }: DataTableProps<TData, TValue>) {
-  const navigate = useNavigate();
-
+  const { setFilters } = useFilters();
   const table = useReactTable({
     data,
     columns,
@@ -42,10 +41,9 @@ export function DataTable<TData, TValue>({
     onPaginationChange: (updater) => {
       const newState =
         typeof updater === 'function' ? updater(pagination) : updater;
-
-      navigate({
-        to: '.',
-        search: { page: newState.pageIndex + 1, limit: newState.pageSize },
+      setFilters({
+        offset: newState.pageIndex * newState.pageSize,
+        limit: newState.pageSize,
       });
     },
     manualPagination: true,
