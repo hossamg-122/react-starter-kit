@@ -45,6 +45,7 @@ export const Columns: ColumnDef<IOrganization>[] = [
       <div className="max-w-32 truncate text-left">{getValue<string>()}</div>
     ),
     enableHiding: false,
+    enableSorting: false,
   },
   {
     accessorKey: 'slug',
@@ -52,18 +53,21 @@ export const Columns: ColumnDef<IOrganization>[] = [
     cell: ({ getValue }) => (
       <div className="max-w-32 truncate text-left">{getValue<string>()}</div>
     ),
+    enableSorting: false,
   },
 
-  { accessorKey: 'type', header: 'Type' },
-  { accessorKey: 'status', header: 'Status' },
+  { accessorKey: 'type', header: 'Type', enableSorting: false },
+  { accessorKey: 'status', header: 'Status', enableSorting: false },
   {
     accessorKey: 'email',
     header: 'Email',
+    enableSorting: false,
   },
-  { accessorKey: 'phoneNumber', header: 'Phone' },
+  { accessorKey: 'phoneNumber', header: 'Phone', enableSorting: false },
   {
     accessorKey: 'taxId',
     header: 'Tax ID',
+    enableSorting: false,
   },
   {
     accessorKey: 'createdAt',
@@ -72,6 +76,7 @@ export const Columns: ColumnDef<IOrganization>[] = [
       const date = new Date(getValue<number>());
       return <div>{formatDate(date, 'dd/MM/yyyy')}</div>;
     },
+    enableSorting: false,
   },
   {
     id: 'actions',

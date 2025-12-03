@@ -3,10 +3,18 @@ import {
   type ColumnDef,
   flexRender,
   getCoreRowModel,
+  type OnChangeFn,
+  type SortingState,
   useReactTable,
   type VisibilityState,
 } from '@tanstack/react-table';
-import { ChevronDown } from 'lucide-react';
+import clsx from 'clsx';
+import {
+  ArrowDownUp,
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
+  ChevronDown,
+} from 'lucide-react';
 import { useState } from 'react';
 
 import { TablePagination } from '@/components';
@@ -30,6 +38,8 @@ interface DataTableProps<TData, TValue> {
   data: TData[];
   pageCount?: number;
   pagination?: { pageIndex: number; pageSize: number };
+  sorting?: SortingState;
+  onSortingChange?: OnChangeFn<SortingState>;
 }
 
 export function DataTable<TData, TValue>({
@@ -37,11 +47,14 @@ export function DataTable<TData, TValue>({
   data,
   pageCount,
   pagination = { pageIndex: 0, pageSize: PAGE_SIZE_OPTIONS[0] },
+  sorting,
+  onSortingChange,
 }: DataTableProps<TData, TValue>) {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = useState({});
 
   const { setFilters } = useFilters();
+
   const table = useReactTable({
     data,
     columns,
@@ -50,6 +63,7 @@ export function DataTable<TData, TValue>({
       pagination,
       columnVisibility,
       rowSelection,
+      sorting,
     },
     onPaginationChange: (updater) => {
       const newState =
@@ -61,7 +75,10 @@ export function DataTable<TData, TValue>({
     },
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
+    onSortingChange,
     manualPagination: true,
+    manualSorting: true,
+    manualFiltering: true,
     getCoreRowModel: getCoreRowModel(),
   });
 
@@ -101,16 +118,40 @@ export function DataTable<TData, TValue>({
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                  </TableHead>
-                ))}
+                {headerGroup.headers.map((header) => {
+                  return (
+                    <TableHead key={header.id}>
+                      {header.isPlaceholder ? null : (
+                        <div
+                          {...{
+                            className: clsx(
+                              'flex items-center gap-2',
+                              header.column.getCanSort()
+                                ? 'cursor-pointer select-none'
+                                : ''
+                            ),
+                            onClick: header.column.getToggleSortingHandler(),
+                          }}
+                        >
+                          {flexRender(
+                            header.column.columnDef.header,
+                            header.getContext()
+                          )}
+                          {header.column.getCanSort() && (
+                            <>
+                              {' '}
+                              {{
+                                asc: <ArrowUpNarrowWide size={16} />,
+                                desc: <ArrowDownWideNarrow size={16} />,
+                                false: <ArrowDownUp size={16} />,
+                              }[header.column.getIsSorted() as string] ?? null}
+                            </>
+                          )}
+                        </div>
+                      )}
+                    </TableHead>
+                  );
+                })}
               </TableRow>
             ))}
           </TableHeader>

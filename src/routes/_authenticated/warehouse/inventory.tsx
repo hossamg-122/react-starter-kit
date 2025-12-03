@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import { TableSkeleton } from '@/components/skeletons';
 import { PAGE_SIZE_OPTIONS } from '@/constants';
+import type { SortParams } from '@/lib/api';
 import { organizationsQueryOptions } from '@/modules/warehouse/inventory/hooks/useGetOrganizations';
 import { OrganizationsPage } from '@/modules/warehouse/inventory/pages';
 
@@ -14,6 +15,11 @@ const inventorySearchSchema = z.object({
     .positive()
     .max(PAGE_SIZE_OPTIONS[PAGE_SIZE_OPTIONS.length - 1])
     .catch(PAGE_SIZE_OPTIONS[0]),
+  sortBy: z
+    .string()
+    .regex(/^.+\.(asc|desc)$/)
+    .optional()
+    .catch(undefined) as z.ZodType<SortParams['sortBy'] | undefined>,
 });
 
 export const Route = createFileRoute('/_authenticated/warehouse/inventory')({
