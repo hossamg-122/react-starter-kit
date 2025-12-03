@@ -37,7 +37,7 @@ export function ColumnVisibility<TData>({
                   checked={column.getIsVisible()}
                   onCheckedChange={(value) => column.toggleVisibility(!!value)}
                 >
-                  {column.columnDef.header as string}
+                  {column.columnDef.meta?.title ?? column.id}
                 </DropdownMenuCheckboxItem>
               );
             })}
