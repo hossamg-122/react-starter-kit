@@ -13,17 +13,11 @@ import {
   ArrowDownUp,
   ArrowDownWideNarrow,
   ArrowUpNarrowWide,
-  ChevronDown,
 } from 'lucide-react';
 import { useState } from 'react';
 
 import { TablePagination } from '@/components';
 import {
-  Button,
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
   Table,
   TableBody,
   TableCell,
@@ -33,6 +27,8 @@ import {
 } from '@/components/ui';
 import { PAGE_SIZE_OPTIONS } from '@/constants';
 import { useFilters } from '@/hooks/use-filters';
+
+import { ColumnVisibility } from './ColumnVisability';
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
@@ -84,35 +80,8 @@ export function DataTable<TData, TValue>({
 
   return (
     <div>
-      <div className="mb-4 flex items-center">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="ml-auto">
-              Columns
-              <ChevronDown />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {table
-              .getAllColumns()
-              .filter((column) => column.getCanHide())
-              .map((column) => {
-                return (
-                  <DropdownMenuCheckboxItem
-                    key={column.id}
-                    className="capitalize"
-                    checked={column.getIsVisible()}
-                    onCheckedChange={(value) =>
-                      column.toggleVisibility(!!value)
-                    }
-                  >
-                    {column.columnDef.header as string}
-                  </DropdownMenuCheckboxItem>
-                );
-              })}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
+      <ColumnVisibility table={table} />
+
       <div className="overflow-hidden rounded-md border">
         <Table>
           <TableHeader>
