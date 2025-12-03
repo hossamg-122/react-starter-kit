@@ -4,6 +4,7 @@ import { MoreHorizontal } from 'lucide-react';
 import {
   Button,
   Checkbox,
+  ColumnHeader,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -20,6 +21,7 @@ export const Columns: ColumnDef<IOrganization>[] = [
     id: 'select',
     header: ({ table }) => (
       <Checkbox
+        className="me-1"
         checked={
           table.getIsAllPageRowsSelected() ||
           (table.getIsSomePageRowsSelected() && 'indeterminate')
@@ -40,7 +42,7 @@ export const Columns: ColumnDef<IOrganization>[] = [
   },
   {
     accessorKey: 'name',
-    header: 'Name',
+    header: ({ column }) => <ColumnHeader column={column} title="Name" />,
     cell: ({ getValue }) => (
       <div className="max-w-32 truncate text-left">{getValue<string>()}</div>
     ),
@@ -49,34 +51,51 @@ export const Columns: ColumnDef<IOrganization>[] = [
   },
   {
     accessorKey: 'slug',
-    header: 'Slug',
+    header: ({ column }) => <ColumnHeader column={column} title="Slug" />,
     cell: ({ getValue }) => (
       <div className="max-w-32 truncate text-left">{getValue<string>()}</div>
     ),
     enableSorting: false,
   },
 
-  { accessorKey: 'type', header: 'Type', enableSorting: false },
-  { accessorKey: 'status', header: 'Status', enableSorting: false },
   {
-    accessorKey: 'email',
-    header: 'Email',
+    accessorKey: 'type',
+    header: ({ column }) => <ColumnHeader column={column} title="Type" />,
     enableSorting: false,
   },
-  { accessorKey: 'phoneNumber', header: 'Phone', enableSorting: false },
+  {
+    accessorKey: 'status',
+    header: ({ column }) => <ColumnHeader column={column} title="Status" />,
+    enableSorting: false,
+  },
+  {
+    accessorKey: 'email',
+    header: ({ column }) => <ColumnHeader column={column} title="Email" />,
+    enableSorting: false,
+  },
+  {
+    accessorKey: 'phoneNumber',
+    header: ({ column }) => <ColumnHeader column={column} title="Phone" />,
+    enableSorting: false,
+    meta: { title: 'Phone' },
+  },
   {
     accessorKey: 'taxId',
-    header: 'Tax ID',
+    header: ({ column }) => <ColumnHeader column={column} title="Tax ID" />,
     enableSorting: false,
+    meta: { title: 'Tax ID' },
   },
   {
     accessorKey: 'createdAt',
-    header: 'Created Date',
+    header: ({ column }) => (
+      <ColumnHeader column={column} title="Created Date" />
+    ),
     cell: ({ getValue }) => {
       const date = new Date(getValue<number>());
       return <div>{formatDate(date, 'dd/MM/yyyy')}</div>;
     },
     enableSorting: false,
+    meta: { title: 'Created Date' },
   },
   {
     id: 'actions',

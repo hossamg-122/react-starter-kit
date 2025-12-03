@@ -4,16 +4,11 @@ import {
   flexRender,
   getCoreRowModel,
   type OnChangeFn,
+  type RowData,
   type SortingState,
   useReactTable,
   type VisibilityState,
 } from '@tanstack/react-table';
-import clsx from 'clsx';
-import {
-  ArrowDownUp,
-  ArrowDownWideNarrow,
-  ArrowUpNarrowWide,
-} from 'lucide-react';
 import { useState } from 'react';
 
 import { TablePagination } from '@/components';
@@ -29,6 +24,14 @@ import { PAGE_SIZE_OPTIONS } from '@/constants';
 import { useFilters } from '@/hooks/use-filters';
 
 import { ColumnVisibility } from './ColumnVisability';
+
+declare module '@tanstack/react-table' {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface ColumnMeta<TData extends RowData, TValue> {
+    filterVariant?: 'text' | 'select';
+    title?: string;
+  }
+}
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
@@ -91,30 +94,10 @@ export function DataTable<TData, TValue>({
                   return (
                     <TableHead key={header.id}>
                       {header.isPlaceholder ? null : (
-                        <div
-                          {...{
-                            className: clsx(
-                              'flex items-center gap-2',
-                              header.column.getCanSort()
-                                ? 'cursor-pointer select-none'
-                                : ''
-                            ),
-                            onClick: header.column.getToggleSortingHandler(),
-                          }}
-                        >
+                        <div>
                           {flexRender(
                             header.column.columnDef.header,
                             header.getContext()
-                          )}
-                          {header.column.getCanSort() && (
-                            <>
-                              {' '}
-                              {{
-                                asc: <ArrowUpNarrowWide size={16} />,
-                                desc: <ArrowDownWideNarrow size={16} />,
-                                false: <ArrowDownUp size={16} />,
-                              }[header.column.getIsSorted() as string] ?? null}
-                            </>
                           )}
                         </div>
                       )}
