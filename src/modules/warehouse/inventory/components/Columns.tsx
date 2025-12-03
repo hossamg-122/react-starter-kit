@@ -15,6 +15,7 @@ import {
 import { formatDate } from '@/lib/utils';
 
 import type { IOrganization } from '../types';
+import { StatusBadge } from './StatusBadge';
 
 export const Columns: ColumnDef<IOrganization>[] = [
   {
@@ -44,7 +45,7 @@ export const Columns: ColumnDef<IOrganization>[] = [
     accessorKey: 'name',
     header: ({ column }) => <ColumnHeader column={column} title="Name" />,
     cell: ({ getValue }) => (
-      <div className="max-w-32 truncate text-left">{getValue<string>()}</div>
+      <div className="text-left">{getValue<string>()}</div>
     ),
     enableHiding: false,
     enableSorting: false,
@@ -53,7 +54,7 @@ export const Columns: ColumnDef<IOrganization>[] = [
     accessorKey: 'slug',
     header: ({ column }) => <ColumnHeader column={column} title="Slug" />,
     cell: ({ getValue }) => (
-      <div className="max-w-32 truncate text-left">{getValue<string>()}</div>
+      <div className="text-left">{getValue<string>()}</div>
     ),
     enableSorting: false,
   },
@@ -66,6 +67,7 @@ export const Columns: ColumnDef<IOrganization>[] = [
   {
     accessorKey: 'status',
     header: ({ column }) => <ColumnHeader column={column} title="Status" />,
+    cell: ({ getValue }) => <StatusBadge status={getValue<string>()} />,
     enableSorting: false,
   },
   {
