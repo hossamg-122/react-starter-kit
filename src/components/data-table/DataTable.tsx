@@ -1,11 +1,8 @@
 'use no memo';
 import {
-  type ColumnDef,
+  type ColumnFiltersState,
   flexRender,
   getCoreRowModel,
-  type OnChangeFn,
-  type RowData,
-  type SortingState,
   useReactTable,
   type VisibilityState,
 } from '@tanstack/react-table';
@@ -22,35 +19,21 @@ import {
 } from '@/components/ui';
 import { PAGE_SIZE_OPTIONS } from '@/constants';
 import { useFilters } from '@/hooks/use-filters';
+import { stateToSortBy } from '@/lib/tableSortMapper';
 
 import { ColumnVisibility } from './ColumnVisability';
-
-declare module '@tanstack/react-table' {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  interface ColumnMeta<TData extends RowData, TValue> {
-    filterVariant?: 'text' | 'select';
-    title?: string;
-  }
-}
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
-  data: TData[];
-  pageCount?: number;
-  pagination?: { pageIndex: number; pageSize: number };
-  sorting?: SortingState;
-  onSortingChange?: OnChangeFn<SortingState>;
-}
+import type { DataTableProps } from './types';
 
 export function DataTable<TData, TValue>({
   columns,
   data,
   pageCount,
   pagination = { pageIndex: 0, pageSize: PAGE_SIZE_OPTIONS[0] },
-  sorting,
-  onSortingChange,
+  sorting = [],
 }: DataTableProps<TData, TValue>) {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = useState({});
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 
   const { setFilters } = useFilters();
 
@@ -63,6 +46,7 @@ export function DataTable<TData, TValue>({
       columnVisibility,
       rowSelection,
       sorting,
+      columnFilters,
     },
     onPaginationChange: (updater) => {
       const newState =
@@ -74,7 +58,36 @@ export function DataTable<TData, TValue>({
     },
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
-    onSortingChange,
+    onSortingChange: (updaterOrValue) => {
+      const newSortingState =
+        typeof updaterOrValue === 'function'
+          ? updaterOrValue(sorting)
+          : updaterOrValue;
+      return setFilters({ sortBy: stateToSortBy(newSortingState) });
+    },
+    onColumnFiltersChange: (updaterOrValue) => {
+      const newState =
+        typeof updaterOrValue === 'function'
+          ? updaterOrValue(columnFilters)
+          : updaterOrValue;
+      setColumnFilters(newState);
+
+      const allFilterColumns = columns
+        .map((col) => ('accessorKey' in col ? col.accessorKey : col.id))
+        .filter(Boolean) as string[];
+
+      const filterParams = allFilterColumns.reduce(
+        (acc, columnId) => {
+          const filter = newState.find((f) => f.id === columnId);
+
+          acc[columnId] = filter?.value;
+          return acc;
+        },
+        {} as Record<string, unknown>
+      );
+
+      setFilters(filterParams);
+    },
     manualPagination: true,
     manualSorting: true,
     manualFiltering: true,

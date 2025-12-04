@@ -6,6 +6,8 @@ import {
   ArrowUpNarrowWide,
 } from 'lucide-react';
 
+import { ColumnFilter } from './ColumnFilter';
+
 interface ColumnHeaderProps<TData> {
   title: string;
   column: Column<TData>;
@@ -32,6 +34,7 @@ export function ColumnHeader<TData>({
           }[column.getIsSorted() as string] ?? null}
         </div>
       )}
+      {column.getCanFilter() && <ColumnFilter column={column} />}
     </div>
   );
 }

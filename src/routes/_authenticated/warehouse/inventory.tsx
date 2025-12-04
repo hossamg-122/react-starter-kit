@@ -6,6 +6,7 @@ import { PAGE_SIZE_OPTIONS } from '@/constants';
 import type { SortParams } from '@/lib/api';
 import { organizationsQueryOptions } from '@/modules/warehouse/inventory/hooks/useGetOrganizations';
 import { OrganizationsPage } from '@/modules/warehouse/inventory/pages';
+import { OrganizationStatus } from '@/modules/warehouse/inventory/types';
 
 const inventorySearchSchema = z.object({
   offset: z.number().int().nonnegative().catch(0),
@@ -20,6 +21,19 @@ const inventorySearchSchema = z.object({
     .regex(/^.+\.(asc|desc)$/)
     .optional()
     .catch(undefined) as z.ZodType<SortParams['sortBy'] | undefined>,
+  status: z
+    .enum([
+      OrganizationStatus.ACTIVE,
+      OrganizationStatus.INACTIVE,
+      OrganizationStatus.SUSPENDED,
+    ])
+    .optional()
+    .catch(undefined),
+  name: z.string().optional().catch(undefined),
+  slug: z.string().optional().catch(undefined),
+  email: z.string().optional().catch(undefined),
+  phoneNumber: z.string().optional().catch(undefined),
+  taxId: z.string().optional().catch(undefined),
 });
 
 export const Route = createFileRoute('/_authenticated/warehouse/inventory')({
@@ -32,6 +46,7 @@ export const Route = createFileRoute('/_authenticated/warehouse/inventory')({
     );
   },
   pendingComponent: () => <TableSkeleton />,
+  errorComponent: () => <div>Failed to load inventory organizations.</div>,
 });
 
 function RouteComponent() {
