@@ -4,9 +4,9 @@ import { z } from 'zod';
 import { TableSkeleton } from '@/components/skeletons';
 import { PAGE_SIZE_OPTIONS } from '@/constants';
 import type { SortParams } from '@/lib/api';
-import { organizationsQueryOptions } from '@/modules/warehouse/inventory/hooks/useGetOrganizations';
-import { OrganizationsPage } from '@/modules/warehouse/inventory/pages';
-import { OrganizationStatus } from '@/modules/warehouse/inventory/types';
+import { organizationsQueryOptions } from '@/modules/fulfillment/say-locate/hooks/useGetOrganizations';
+import { OrganizationsPage } from '@/modules/fulfillment/say-locate/pages';
+import { OrganizationStatus } from '@/modules/fulfillment/say-locate/types';
 
 const inventorySearchSchema = z.object({
   offset: z.number().int().nonnegative().catch(0),
