@@ -1,21 +1,15 @@
 'use no memo';
 import {
-  type ColumnDef,
+  type ColumnFiltersState,
   flexRender,
   getCoreRowModel,
   useReactTable,
   type VisibilityState,
 } from '@tanstack/react-table';
-import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 
 import { TablePagination } from '@/components';
 import {
-  Button,
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
   Table,
   TableBody,
   TableCell,
@@ -25,23 +19,24 @@ import {
 } from '@/components/ui';
 import { PAGE_SIZE_OPTIONS } from '@/constants';
 import { useFilters } from '@/hooks/use-filters';
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
-  data: TData[];
-  pageCount?: number;
-  pagination?: { pageIndex: number; pageSize: number };
-}
+import { stateToSortBy } from '@/lib/tableSortMapper';
+
+import { ColumnVisibility } from './ColumnVisability';
+import type { DataTableProps } from './types';
 
 export function DataTable<TData, TValue>({
   columns,
   data,
   pageCount,
   pagination = { pageIndex: 0, pageSize: PAGE_SIZE_OPTIONS[0] },
+  sorting = [],
 }: DataTableProps<TData, TValue>) {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = useState({});
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 
   const { setFilters } = useFilters();
+
   const table = useReactTable({
     data,
     columns,
@@ -50,6 +45,8 @@ export function DataTable<TData, TValue>({
       pagination,
       columnVisibility,
       rowSelection,
+      sorting,
+      columnFilters,
     },
     onPaginationChange: (updater) => {
       const newState =
@@ -61,56 +58,65 @@ export function DataTable<TData, TValue>({
     },
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
+    onSortingChange: (updaterOrValue) => {
+      const newSortingState =
+        typeof updaterOrValue === 'function'
+          ? updaterOrValue(sorting)
+          : updaterOrValue;
+      return setFilters({ sortBy: stateToSortBy(newSortingState) });
+    },
+    onColumnFiltersChange: (updaterOrValue) => {
+      const newState =
+        typeof updaterOrValue === 'function'
+          ? updaterOrValue(columnFilters)
+          : updaterOrValue;
+      setColumnFilters(newState);
+
+      const allFilterColumns = columns
+        .map((col) => ('accessorKey' in col ? col.accessorKey : col.id))
+        .filter(Boolean) as string[];
+
+      const filterParams = allFilterColumns.reduce(
+        (acc, columnId) => {
+          const filter = newState.find((f) => f.id === columnId);
+
+          acc[columnId] = filter?.value;
+          return acc;
+        },
+        {} as Record<string, unknown>
+      );
+
+      setFilters(filterParams);
+    },
     manualPagination: true,
+    manualSorting: true,
+    manualFiltering: true,
     getCoreRowModel: getCoreRowModel(),
   });
 
   return (
     <div>
-      <div className="mb-4 flex items-center">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="ml-auto">
-              Columns
-              <ChevronDown />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {table
-              .getAllColumns()
-              .filter((column) => column.getCanHide())
-              .map((column) => {
-                return (
-                  <DropdownMenuCheckboxItem
-                    key={column.id}
-                    className="capitalize"
-                    checked={column.getIsVisible()}
-                    onCheckedChange={(value) =>
-                      column.toggleVisibility(!!value)
-                    }
-                  >
-                    {column.columnDef.header as string}
-                  </DropdownMenuCheckboxItem>
-                );
-              })}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
+      <ColumnVisibility table={table} />
+
       <div className="overflow-hidden rounded-md border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                  </TableHead>
-                ))}
+                {headerGroup.headers.map((header) => {
+                  return (
+                    <TableHead key={header.id}>
+                      {header.isPlaceholder ? null : (
+                        <div>
+                          {flexRender(
+                            header.column.columnDef.header,
+                            header.getContext()
+                          )}
+                        </div>
+                      )}
+                    </TableHead>
+                  );
+                })}
               </TableRow>
             ))}
           </TableHeader>

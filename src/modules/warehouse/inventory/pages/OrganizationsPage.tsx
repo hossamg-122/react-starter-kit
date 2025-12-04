@@ -3,6 +3,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { DataTable } from '@/components';
 import { PAGE_SIZE_OPTIONS } from '@/constants';
 import { useFilters } from '@/hooks/use-filters';
+import { sortByToState } from '@/lib/tableSortMapper';
 
 import { Columns } from '../components/Columns';
 import { organizationsQueryOptions } from '../hooks/useGetOrganizations';
@@ -10,7 +11,8 @@ import { organizationsQueryOptions } from '../hooks/useGetOrganizations';
 export const OrganizationsPage = () => {
   const { filters } = useFilters();
 
-  const { offset = 0, limit = PAGE_SIZE_OPTIONS[0] } = filters;
+  const { offset = 0, limit = PAGE_SIZE_OPTIONS[0], sortBy } = filters;
+  const sortingState = sortByToState(sortBy);
 
   const {
     data: { data },
@@ -22,6 +24,7 @@ export const OrganizationsPage = () => {
       columns={Columns}
       pageCount={Math.ceil(data.count / limit)}
       pagination={{ pageIndex: Math.floor(offset / limit), pageSize: limit }}
+      sorting={sortingState}
     />
   );
 };
