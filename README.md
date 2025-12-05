@@ -1,8 +1,8 @@
-# SayLogix Web Application
+# React Starter Kit
 
 <div align="center">
-  <h3>Modern Logistics Management Platform</h3>
-  <p>Enterprise-grade SaaS application for end-to-end supply chain operations</p>
+  <h3>Modern React Application Boilerplate</h3>
+  <p>Production-ready starter template with TypeScript, TanStack Router, and Tailwind CSS</p>
 </div>
 
 ---
@@ -23,17 +23,17 @@
 
 ## 🎯 Overview
 
-SayLogix is a comprehensive logistics management platform designed to streamline supply chain operations from fulfillment to delivery. Built with modern web technologies, it provides real-time visibility, efficient workflows, and multilingual support for global operations.
+A comprehensive React starter kit built with modern web technologies and best practices. This template provides a solid foundation for building scalable, maintainable, and performant web applications with TypeScript, featuring authentication, internationalization, and a modular architecture.
 
 ### Key Highlights
 
 - ⚡️ **Lightning Fast** - Powered by Vite and React 19
 - 🔒 **Secure** - JWT-based authentication with automatic token refresh
-- 🌐 **Multilingual** - Full support for English and Arabic (RTL)
+- 🌐 **Multilingual** - i18next integration with RTL support
 - 📱 **Responsive** - Mobile-first design with adaptive layouts
 - ♿️ **Accessible** - WCAG compliant components from Radix UI
-- 🎨 **Customizable** - Tailwind CSS for rapid UI development
-- 📊 **Data-Driven** - Advanced tables with sorting, filtering, and pagination
+- 🎨 **Customizable** - Tailwind CSS v4 for rapid UI development
+- 📊 **Data-Driven** - Reusable DataTable component with advanced features
 - 🔄 **Real-Time** - Optimistic updates with TanStack Query
 
 ---
@@ -94,49 +94,52 @@ SayLogix is a comprehensive logistics management platform designed to streamline
 
 ### Authentication & Authorization
 
-- 🔐 JWT-based authentication
-- 🔄 Automatic token refresh
+- 🔐 JWT-based authentication system
+- 🔄 Automatic token refresh mechanism
 - 🛡️ Protected routes with auth guards
 - 👤 User profile management
-- 🌍 Language preference sync
+- 🌍 Language preference synchronization
+- 🔒 HTTP-only cookie storage for tokens
 
-### Fulfillment Management
+### UI Components
 
-- **SayLocate** - Organization/partner management
-  - Advanced data table with filtering
-  - Column visibility controls
-  - Status tracking
-  - Bulk actions
-- **Online Orders** - E-commerce order processing
-- **B2B Orders** - Business-to-business fulfillment
+- 🎨 **Pre-built UI Library** - Comprehensive component collection based on Radix UI
+- 📊 **DataTable** - Reusable table component with:
+  - Column sorting and filtering
+  - Pagination controls
+  - Column visibility toggling
+  - Row selection
+  - Server-side data handling
+- 📝 **FormEngine** - Dynamic form builder that:
+  - Renders forms from field configurations
+  - Built-in validation with Zod
+  - Multiple field types (text, select, date, checkbox, etc.)
+  - Type-safe form handling
 
-### Warehouse Operations
+### Internationalization
 
-- 📦 Inbound receiving
-- 📊 Inventory management
-- 🎯 Order picking
-- 📋 Packing workflows
-- 🚚 Dispatch operations
+- 🌐 Multi-language support with i18next
+- 🔄 RTL (Right-to-Left) layout support
+- 🎯 Type-safe translations
+- 💾 Language preference persistence
 
-### Delivery Network
+### Developer Experience
 
-- 🚗 First mile pickup
-- 🏭 Mid mile transport
-- 📍 Last mile delivery
+- 🚀 Hot Module Replacement (HMR) with Vite
+- 🔍 Type-safe routing with TanStack Router
+- 📦 Automatic code splitting
+- 🎨 Tailwind CSS v4 with IntelliSense
+- 🔧 ESLint and Prettier pre-configured
+- 🪝 Git hooks with Husky and Commitlint
+- 🧪 Ready for testing framework integration
 
-### Analytics & Reporting
+### Performance & Optimization
 
-- 📈 Business intelligence dashboards
-- 📊 Custom reports
-- 📉 Performance metrics
-
-### Settings & Configuration
-
-- 🔗 Third-party integrations
-- 🌐 Network management
-- 🤝 Business relationships
-- 📄 Document templates
-- 🏢 Organization settings
+- ⚡️ React Compiler for automatic optimization
+- 📡 Smart data fetching and caching with TanStack Query
+- 🔄 Optimistic UI updates
+- 📦 Bundle size optimization
+- 🎯 Code splitting and lazy loading
 
 ---
 
@@ -155,13 +158,15 @@ Ensure you have the following installed:
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/saylogix/saylogix-web.git
-   cd saylogix-web
+   git clone <your-repository-url>
+   cd react-starter-kit
    ```
 
 2. **Install dependencies**
 
    ```bash
+   npm install
+   # or
    yarn install
    ```
 
@@ -176,13 +181,15 @@ Ensure you have the following installed:
    Update the variables:
 
    ```env
-   VITE_API_BASE_URL=https://api.dev.saylogix.com/v1/
+   VITE_API_BASE_URL=https://api.example.com/v1/
    VITE_ENV=development
    ```
 
 4. **Start development server**
 
    ```bash
+   npm run dev
+   # or
    yarn dev
    ```
 
@@ -205,7 +212,7 @@ yarn preview
 ## 📁 Project Structure
 
 ```
-saylogix-web/
+react-starter-kit/
 ├── public/                 # Static assets
 ├── src/
 │   ├── assets/            # Images, fonts, etc.
@@ -216,20 +223,21 @@ saylogix-web/
 │   │   ├── form-engine/  # FormEngine - Dynamic form builder
 │   │   └── skeletons/    # Loading states
 │   ├── modules/          # Feature modules (domain-driven)
-│   │   ├── auth/        # Authentication
-│   │   └── fulfillment/ # Fulfillment features
-│   │       └── say-locate/  # Organization management
+│   │   └── auth/        # Authentication module
+│   │       ├── api/     # Auth API calls
+│   │       ├── components/  # Auth-specific components
+│   │       └── pages/   # Auth pages (login, etc.)
 │   ├── routes/           # File-based routing
 │   │   ├── __root.tsx   # Root layout
-│   │   ├── _auth/       # Public routes
+│   │   ├── _auth/       # Public routes (login, register)
 │   │   └── _authenticated/  # Protected routes
 │   ├── providers/        # React context providers
-│   │   ├── AuthProvider.tsx
-│   │   ├── QueryProvider.tsx
-│   │   └── RouterProvider.tsx
+│   │   ├── AuthProvider.tsx    # Authentication state
+│   │   ├── QueryProvider.tsx   # TanStack Query setup
+│   │   └── RouterProvider.tsx  # TanStack Router setup
 │   ├── lib/              # Utilities & configurations
 │   │   ├── api/         # API client & types
-│   │   ├── i18n/        # Internationalization
+│   │   ├── i18n/        # Internationalization setup
 │   │   ├── logger/      # Logging utility
 │   │   └── utils.ts     # Helper functions
 │   ├── hooks/            # Custom React hooks
@@ -254,7 +262,7 @@ Each feature module follows this pattern:
 
 ```
 modules/feature-name/
-├── api/              # API calls
+├── api/              # API calls and endpoints
 ├── components/       # Feature-specific components
 ├── hooks/            # Feature-specific hooks
 ├── pages/            # Page components
@@ -262,6 +270,15 @@ modules/feature-name/
 ├── utils/            # Helper functions
 └── index.ts          # Public exports
 ```
+
+### Key Directories
+
+- **`components/ui/`** - Base UI components built with Radix UI primitives
+- **`components/data-table/`** - Reusable table component with sorting, filtering, and pagination
+- **`components/form-engine/`** - Dynamic form builder with validation
+- **`routes/`** - TanStack Router file-based routing
+- **`modules/`** - Feature-based organization for scalability
+- **`lib/`** - Shared utilities, API client, and configurations
 
 ---
 
@@ -507,7 +524,7 @@ yarn type-check
 
 | Variable            | Description          | Example                                |
 | ------------------- | -------------------- | -------------------------------------- |
-| `VITE_API_BASE_URL` | Backend API base URL | `https://api.dev.saylogix.com/v1/`     |
+| `VITE_API_BASE_URL` | Backend API base URL | `https://api.example.com/v1/`          |
 | `VITE_ENV`          | Environment name     | `development`, `staging`, `production` |
 
 ---
@@ -519,6 +536,40 @@ yarn type-check
 - **CORS** configured on backend
 - **XSS protection** via React's built-in escaping
 - **CSRF protection** via SameSite cookies
+- **Secure token refresh** mechanism
+
+---
+
+## 🚀 Deployment
+
+This starter kit can be deployed to various platforms:
+
+### Vercel
+
+```bash
+npm run build
+vercel --prod
+```
+
+### Netlify
+
+```bash
+npm run build
+netlify deploy --prod
+```
+
+### Docker
+
+```dockerfile
+FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+EXPOSE 5173
+CMD ["npm", "run", "preview"]
+```
 
 ---
 
@@ -530,15 +581,16 @@ yarn type-check
 - [TanStack Router Guide](https://tanstack.com/router/latest/docs/framework/react/overview)
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
 - [Radix UI Primitives](https://www.radix-ui.com/primitives)
+- [Vite Guide](https://vite.dev/guide/)
 
 ---
 
 ## 📝 License
 
-Copyright © 2025 SayLogix. All rights reserved.
+MIT License - feel free to use this starter kit for your projects.
 
 ---
 
 <div align="center">
-  <p>Built with ❤️ by the SayLogix Team</p>
+  <p>Built with ❤️ for the React community</p>
 </div>
