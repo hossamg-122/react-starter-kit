@@ -9,15 +9,15 @@
 
 ## 📋 Table of Contents
 
-- [Overview](#overview)
-- [Tech Stack](#tech-stack)
-- [Features](#features)
-- [Getting Started](#getting-started)
-- [Project Structure](#project-structure)
-- [Development](#development)
-- [Architecture](#architecture)
-- [Contributing](#contributing)
-- [Scripts](#scripts)
+- [Overview](#-overview)
+- [Tech Stack](#-tech-stack)
+- [Features](#-features)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [Development](#-development)
+- [Architecture](#-architecture)
+- [Contributing](#-contributing)
+- [Scripts](#-scripts)
 
 ---
 
