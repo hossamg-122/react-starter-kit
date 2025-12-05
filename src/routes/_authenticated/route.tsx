@@ -21,9 +21,9 @@ function MainLayout() {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset>
+      <SidebarInset className="flex flex-col overflow-hidden">
         <Header />
-        <main className="p-4">
+        <main className="flex-1 overflow-auto p-4">
           <Outlet />
         </main>
       </SidebarInset>
