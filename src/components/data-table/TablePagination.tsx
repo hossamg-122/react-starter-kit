@@ -6,6 +6,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { PAGE_SIZE_OPTIONS } from '@/constants';
 import { cn } from '@/lib/utils';
@@ -28,6 +29,7 @@ export const TablePagination = <TData,>({
   pageSizeOptions = PAGE_SIZE_OPTIONS,
   ...props
 }: TablePaginationProps<TData>) => {
+  const { t } = useTranslation();
   return (
     <div
       className={cn(
@@ -37,12 +39,16 @@ export const TablePagination = <TData,>({
       {...props}
     >
       <div className="text-muted-foreground flex-1 text-sm whitespace-nowrap">
-        {table.getFilteredSelectedRowModel().rows.length} of{' '}
-        {table.getFilteredRowModel().rows.length} row(s) selected.
+        {t('dataTable.rowsSelected', {
+          count: table.getFilteredSelectedRowModel().rows.length,
+          total: table.getFilteredRowModel().rows.length,
+        })}
       </div>
       <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:gap-6 lg:gap-8">
         <div className="flex items-center space-x-2">
-          <p className="text-sm font-medium whitespace-nowrap">Rows per page</p>
+          <p className="text-sm font-medium whitespace-nowrap">
+            {t('dataTable.rowsPerPage')}
+          </p>
           <Select
             value={table.getState().pagination.pageSize.toString()}
             onValueChange={(value) => {
@@ -62,8 +68,10 @@ export const TablePagination = <TData,>({
           </Select>
         </div>
         <div className="flex items-center justify-center text-sm font-medium">
-          Page {table.getState().pagination.pageIndex + 1} of{' '}
-          {table.getPageCount()}
+          {t('dataTable.pages', {
+            count: table.getState().pagination.pageIndex + 1,
+            total: table.getPageCount(),
+          })}
         </div>
         <div className="flex items-center space-x-2">
           <Button
@@ -74,7 +82,7 @@ export const TablePagination = <TData,>({
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
           >
-            <ChevronsLeft />
+            <ChevronsLeft className="rtl:rotate-180" />
           </Button>
           <Button
             aria-label="Go to previous page"
@@ -84,7 +92,7 @@ export const TablePagination = <TData,>({
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            <ChevronLeft />
+            <ChevronLeft className="rtl:rotate-180" />
           </Button>
           <Button
             aria-label="Go to next page"
@@ -94,7 +102,7 @@ export const TablePagination = <TData,>({
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            <ChevronRight />
+            <ChevronRight className="rtl:rotate-180" />
           </Button>
           <Button
             aria-label="Go to last page"
@@ -104,7 +112,7 @@ export const TablePagination = <TData,>({
             onClick={() => table.setPageIndex(table.getPageCount() - 1)}
             disabled={!table.getCanNextPage()}
           >
-            <ChevronsRight />
+            <ChevronsRight className="rtl:rotate-180" />
           </Button>
         </div>
       </div>

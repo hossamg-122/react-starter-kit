@@ -51,6 +51,34 @@
       "minLength": "يجب أن تكون كلمة المرور {{min}} أحرف على الأقل"
     }
   },
+  "dataTable": {
+    "rowsPerPage": "عدد الصفوف في الصفحة",
+    "page": "صفحة",
+    "Columns": "الأعمدة",
+    "rowsSelected": "{{count}} من أصل {{total}} صفوف مختارة.",
+    "pages": "صفحة {{count}} من أصل {{total}}",
+    "noResults": "لا توجد نتائج."
+  },
+  "sayLocate": {
+    "name": "الاسم",
+    "slug": "المعرف",
+    "type": "النوع",
+    "status": "الحالة",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "taxId": "الرقم الضريبي",
+    "createdDate": "تاريخ الإنشاء",
+    "filterByName": "تصفية بالاسم",
+    "filterBySlug": "تصفية بالمعرف",
+    "selectStatus": "اختر الحالة",
+    "filterByEmail": "تصفية بالبريد الإلكتروني",
+    "filterByPhone": "تصفية برقم الهاتف",
+    "filterByTaxId": "تصفية بالرقم الضريبي",
+    "openMenu": "فتح القائمة",
+    "actions": "الإجراءات",
+    "copyId": "نسخ المعرف",
+    "viewDetails": "عرض التفاصيل"
+  },
   "errors": {
     "AUTH_001": "فشل التحقق من الهوية",
     "AUTH_002": "الحساب غير نشط",

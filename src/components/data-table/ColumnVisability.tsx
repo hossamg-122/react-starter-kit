@@ -1,6 +1,7 @@
 'use no memo';
 import type { Table } from '@tanstack/react-table';
 import { ChevronDown } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Button,
@@ -16,12 +17,13 @@ interface ColumnVisibilityProps<TData> {
 export function ColumnVisibility<TData>({
   table,
 }: ColumnVisibilityProps<TData>) {
+  const { t } = useTranslation();
   return (
-    <div className="mb-4 flex items-center">
+    <div className="mb-4 flex justify-end">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" className="ml-auto">
-            Columns
+          <Button variant="outline">
+            {t('dataTable.Columns')}
             <ChevronDown />
           </Button>
         </DropdownMenuTrigger>
@@ -37,7 +39,7 @@ export function ColumnVisibility<TData>({
                   checked={column.getIsVisible()}
                   onCheckedChange={(value) => column.toggleVisibility(!!value)}
                 >
-                  {column.columnDef.meta?.ColumnTitle ?? column.id}
+                  {column.columnDef.meta?.columnTitle ?? column.id}
                 </DropdownMenuCheckboxItem>
               );
             })}

@@ -51,6 +51,34 @@
       "minLength": "Password must be at least {{min}} characters"
     }
   },
+  "dataTable": {
+    "rowsPerPage": "Rows per page",
+    "page": "Page",
+    "Columns": "Columns",
+    "rowsSelected": "{{count}} of {{total}} row(s) selected.",
+    "pages": "Page {{count}} of {{total}}",
+    "noResults": "No results."
+  },
+  "sayLocate": {
+    "name": "Name",
+    "slug": "Slug",
+    "type": "Type",
+    "status": "Status",
+    "email": "Email",
+    "phone": "Phone",
+    "taxId": "Tax ID",
+    "createdDate": "Created Date",
+    "filterByName": "filter by name",
+    "filterBySlug": "filter by slug",
+    "selectStatus": "Select Status",
+    "filterByEmail": "filter by email",
+    "filterByPhone": "filter by phone number",
+    "filterByTaxId": "filter by tax ID",
+    "openMenu": "Open menu",
+    "actions": "Actions",
+    "copyId": "Copy ID",
+    "viewDetails": "View details"
+  },
   "errors": {
     "AUTH_001": "Authentication failed",
     "AUTH_002": "Account is inactive",

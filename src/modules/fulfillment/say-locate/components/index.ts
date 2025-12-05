@@ -1,2 +1,2 @@
-export * from './Columns';
+export * from '../hooks/useColumns';
 export * from './StatusBadge';

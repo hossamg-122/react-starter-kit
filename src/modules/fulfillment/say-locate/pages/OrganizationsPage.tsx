@@ -5,11 +5,11 @@ import { PAGE_SIZE_OPTIONS } from '@/constants';
 import { useFilters } from '@/hooks/use-filters';
 import { sortByToState } from '@/lib/tableSortMapper';
 
-import { Columns } from '../components/Columns';
-import { organizationsQueryOptions } from '../hooks/useGetOrganizations';
+import { organizationsQueryOptions, useColumns } from '../hooks';
 
 export const OrganizationsPage = () => {
   const { filters } = useFilters();
+  const { columns } = useColumns();
 
   const { offset = 0, limit = PAGE_SIZE_OPTIONS[0], sortBy } = filters;
   const sortingState = sortByToState(sortBy);
@@ -21,7 +21,7 @@ export const OrganizationsPage = () => {
   return (
     <DataTable
       data={data.data ?? []}
-      columns={Columns}
+      columns={columns}
       pageCount={Math.ceil(data.count / limit)}
       pagination={{ pageIndex: Math.floor(offset / limit), pageSize: limit }}
       sorting={sortingState}

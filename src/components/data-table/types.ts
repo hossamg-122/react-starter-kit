@@ -12,7 +12,7 @@ export interface Option {
 declare module '@tanstack/react-table' {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   interface ColumnMeta<TData extends RowData, TValue> {
-    ColumnTitle?: string;
+    columnTitle?: string;
     label?: string;
     variant?: 'text' | 'select' | 'date' | 'number' | 'boolean';
     placeholder?: string;
